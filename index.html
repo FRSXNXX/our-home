@@ -3,159 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بيتنا</title>
-
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.osReady = false;
-
-    function setNotifStatus(text) {
-      const el = document.getElementById("notifStatus");
-      if (el) el.textContent = text;
-    }
-
-    function refreshBrowserPermissionStatus() {
-      if (!("Notification" in window)) {
-        setNotifStatus("حالة الإشعارات: غير مدعومة في هذا المتصفح");
-        return;
-      }
-      if (Notification.permission === "granted") {
-        setNotifStatus("حالة الإشعارات: مفعّلة");
-      } else if (Notification.permission === "denied") {
-        setNotifStatus("حالة الإشعارات: محظورة من المتصفح");
-      } else {
-        setNotifStatus("حالة الإشعارات: غير مفعّلة");
-      }
-    }
-
-    OneSignalDeferred.push(async function (OneSignal) {
-      try {
-        await OneSignal.init({
-          appId: "a22cdb67-ace6-46c2-9c78-a6ae5183841f",
-          allowLocalhostAsSecureOrigin: false,
-          serviceWorkerPath: "OneSignalSDKWorker.js",
-          serviceWorkerParam: { scope: "/our-home/" },
-          notifyButton: { enable: false }
-        });
-        window.osReady = true;
-        refreshBrowserPermissionStatus();
-      } catch (err) {
-        console.warn("OneSignal init fallback on subpath:", err);
-        window.osReady = false;
-        refreshBrowserPermissionStatus();
-      }
-    });
-  </script>
+  <title>مساحتنا الخاصة ♥</title>
 
   <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #777777;
+      --primary: #d64545;
+      --primary-hover: #b93636;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --border: #e5e2dc;
+      --online: #22c55e;
+      --soft: #f0ede6;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --card: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #374151;
+      --soft: #111827;
+    }
+
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0f172a;
-      color: #f8fafc;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
     }
-    .card {
-      width: min(92vw, 420px);
-      padding: 28px;
-      border-radius: 18px;
-      background: #1e293b;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #22c55e;
-      margin-left: 6px;
-    }
-    .actions {
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      justify-content: center;
-      margin-top: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .presence {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9ca3af;
+      display: inline-block;
+    }
+    .dot.live { background: var(--online); box-shadow: 0 0 8px var(--online); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    button {
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .btn-red {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-red:hover { background: var(--primary-hover); }
+
+    .btn-blue {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue:hover { background: var(--blue-hover); }
+
+    .emergency-box {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .plus-btn {
+      width: 42px;
+      flex-shrink: 0;
       border: 0;
       border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 15px;
-      cursor: pointer;
+      background: #1f2937;
       color: #fff;
+      font-size: 20px;
+      cursor: pointer;
     }
-    #enableNotifBtn { background: #0284c7; }
-    #toggleAudioBtn { background: #334155; }
-    .meta { margin-top: 14px; font-size: 14px; color: #cbd5e1; }
-    #notifStatus { margin-top: 8px; font-size: 14px; color: #93c5fd; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .compat-result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 99;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .prayer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .prayer-item {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>بيتنا 🏠</h1>
-    <div><span class="dot"></span><span id="presenceText">متصل الآن</span></div>
 
-    <div class="actions">
-      <button id="enableNotifBtn" type="button">تفعيل الإشعارات</button>
-      <button id="toggleAudioBtn" type="button">تشغيل الأغنية</button>
+  <div class="toast" id="toast"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>مساحتنا الخاصة ♥</h1>
+      <div class="presence">
+        <span class="dot live" id="myDot"></span>
+        <span id="presenceText">متصل لايف • أنا</span>
+      </div>
     </div>
 
-    <div class="meta">الأغنية الأساسية: bg.mp3</div>
-    <div id="notifStatus">جاري التحميل...</div>
-  </div>
+    <div class="controls">
+      <button class="pill-btn" id="switchUserBtn" type="button">أنا / إنت</button>
+      <button class="pill-btn" id="notifBtn" type="button">🔔</button>
+      <button class="pill-btn" id="musicBtn" type="button">🎵</button>
+      <button class="pill-btn" id="themeBtn" type="button">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- الرئيسية -->
+    <section class="tab-section active" id="tab-home">
+      <div class="card">
+        <h2>صندوق الطوارئ ⚠️</h2>
+        <p class="sub">لو زهقانين دوسوا الزرار ده وهيجيلكم اقتراح فوري</p>
+        <button class="btn-red" id="emergencyBtn" type="button">اضغط هنا لو زهقانين</button>
+        <div class="emergency-box" id="emergencyResult">جاهزين للمفاجأة؟</div>
+        <div class="add-row">
+          <input type="text" id="newEmergencyInput" placeholder="أضف اقتراح طوارئ جديد..." />
+          <button class="plus-btn" id="addEmergencyBtn" type="button">+</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="question-header">
+          <button class="pill-btn" id="nextQuestionBtn" type="button">سؤال تاني</button>
+          <div style="text-align:left;">
+            <strong style="font-size:16px;">مقياس التوافق اليومي 🎯</strong>
+            <div id="questionText" style="font-size:13px;color:var(--muted);">النهاردة أكلتك المفضلة إيه؟</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <span class="label">إجابتي (أنا)</span>
+            <input type="text" id="myAnswer" placeholder="اكتب إجابتك هنا..." />
+          </div>
+          <div>
+            <span class="label">إجابتك (إنت)</span>
+            <input type="text" id="partnerAnswer" placeholder="اكتب إجابتك هنا..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn-red" id="saveAnswersBtn" type="button">حفظ الإجابات</button>
+          <button class="btn-blue" id="revealCompatBtn" type="button">كشف التوافق 👀</button>
+        </div>
+
+        <div class="compat-result" id="compatResult"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2>رسالة اليوم 💌</h2>
+        <p class="sub" id="dailyMsg">وجودك في يومي بيخلّي كل حاجة أحلى وأهدى ❤️</p>
+        <button class="pill-btn" id="sendOpenAlertBtn" type="button" style="width:100%;">إرسال إشعار: "أنا فتحت الموقع دلوقتي"</button>
+      </div>
+    </section>
+
+    <!-- الصلاة -->
+    <section class="tab-section" id="tab-prayer">
+      <div class="card">
+        <h2>مواقيت الصلاة 🕌</h2>
+        <p class="sub">متابعة أذكار اليوم ومواقيت الصلاة (القاهرة / الجيزة)</p>
+        <div class="prayer-list">
+          <div class="prayer-item"><strong>الفجر</strong><br>05:17</div>
+          <div class="prayer-item"><strong>الظهر</strong><br>12:00</div>
+          <div class="prayer-item"><strong>العصر</strong><br>02:49</div>
+          <div class="prayer-item"><strong>المغرب</strong><br>05:08</div>
+          <div class="prayer-item"><strong>العشاء</strong><br>06:31</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مشمش -->
+    <section class="tab-section" id="tab-meshmesh">
+      <div class="card">
+        <h2>ركن مشمش 🐱</h2>
+        <p class="sub">ذكرياتنا اللطيفة واللحظات اللي بتضحكنا</p>
+        <div class="emergency-box">أضف صورة أو ذكرى جديدة هنا لاحقاً</div>
+      </div>
+    </section>
+
+    <!-- أفلام وألعاب -->
+    <section class="tab-section" id="tab-movies">
+      <div class="card">
+        <h2>أفلام وألعاب 🎬</h2>
+        <p class="sub">قايمة السهرة اللي هنتفرج عليها أو نلعبها سوا</p>
+        <div class="emergency-box">قريباً: اقتراح عشوائي لفيلم السهرة</div>
+      </div>
+    </section>
+
+    <!-- أغاني -->
+    <section class="tab-section" id="tab-songs">
+      <div class="card">
+        <h2>أغانينا 🎵</h2>
+        <p class="sub">الأغنية الأساسية: bg.mp3</p>
+        <button class="btn-blue" id="playSongTabBtn" type="button">تشغيل / إيقاف الأغنية</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-home"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="tab-prayer"><span>🕌</span><span>الصلاة</span></button>
+    <button class="nav-btn" data-tab="tab-meshmesh"><span>🐱</span><span>مشمش</span></button>
+    <button class="nav-btn" data-tab="tab-movies"><span>🎬</span><span>أفلام وألعاب</span></button>
+    <button class="nav-btn" data-tab="tab-songs"><span>🎵</span><span>أغاني</span></button>
+  </nav>
 
   <audio id="bgAudio" src="bg.mp3" loop preload="auto"></audio>
 
   <script>
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.style.display = "none", 3000);
+    }
+
+    // تبديل أنا / إنت
+    let currentUser = localStorage.getItem("our_home_user") || "أنا";
+    const presenceText = document.getElementById("presenceText");
+    function updatePresenceLabel() {
+      presenceText.textContent = "متصل لايف • " + currentUser;
+    }
+    updatePresenceLabel();
+
+    document.getElementById("switchUserBtn").addEventListener("click", () => {
+      currentUser = currentUser === "أنا" ? "إنت" : "أنا";
+      localStorage.setItem("our_home_user", currentUser);
+      updatePresenceLabel();
+      showToast("تم التبديل إلى: " + currentUser);
+    });
+
+    // الوضع الليلي
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    // الموسيقى
     const audio = document.getElementById("bgAudio");
-    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
-    const enableNotifBtn = document.getElementById("enableNotifBtn");
-
-    refreshBrowserPermissionStatus();
-
-    toggleAudioBtn.addEventListener("click", async () => {
+    function toggleMusic() {
       if (audio.paused) {
-        try {
-          await audio.play();
-          toggleAudioBtn.textContent = "إيقاف الأغنية";
-        } catch (err) {
-          console.warn("Audio play blocked:", err);
-        }
+        audio.play().then(() => showToast("تم تشغيل الأغنية 🎵")).catch(() => showToast("تأكد من وجود ملف bg.mp3"));
       } else {
         audio.pause();
-        toggleAudioBtn.textContent = "تشغيل الأغنية";
+        showToast("تم إيقاف الأغنية");
+      }
+    }
+    document.getElementById("musicBtn").addEventListener("click", toggleMusic);
+    document.getElementById("playSongTabBtn").addEventListener("click", toggleMusic);
+
+    // الإشعارات
+    async function requestNotif() {
+      if (!("Notification" in window)) {
+        showToast("المتصفح لا يدعم الإشعارات");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "تم تفعيل الإشعارات 🔔" : "لم يتم السماح بالإشعارات");
+    }
+    document.getElementById("notifBtn").addEventListener("click", requestNotif);
+
+    document.getElementById("sendOpenAlertBtn").addEventListener("click", () => {
+      const msg = `${currentUser} فتح مساحتنا الخاصة دلوقتي ♥`;
+      showToast("تم إرسال التنبيه: " + msg);
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("مساحتنا الخاصة ♥", { body: msg });
       }
     });
 
-    enableNotifBtn.addEventListener("click", async () => {
-      if (!("Notification" in window)) {
-        setNotifStatus("حالة الإشعارات: غير مدعومة في هذا المتصفح");
-        return;
+    // صندوق الطوارئ
+    const defaultSuggestions = [
+      "اطلبوا أكل بتحبوه واتفرجوا على فيلم سوا 🍕",
+      "افتحوا مكالمة فيديو وحكيلي 3 حاجات حصلت النهاردة",
+      "نلعب لعبة سريعة أو نسأل بعض أسئلة صراحة",
+      "اسمعوا أغنية بتفكركم بأول مرة اتكلمتوا فيها 🎵"
+    ];
+    let suggestions = JSON.parse(localStorage.getItem("emergency_list") || "null") || defaultSuggestions;
+
+    document.getElementById("emergencyBtn").addEventListener("click", () => {
+      const pick = suggestions[Math.floor(Math.random() * suggestions.length)];
+      document.getElementById("emergencyResult").textContent = pick;
+    });
+
+    document.getElementById("addEmergencyBtn").addEventListener("click", () => {
+      const input = document.getElementById("newEmergencyInput");
+      const val = input.value.trim();
+      if (!val) return;
+      suggestions.push(val);
+      localStorage.setItem("emergency_list", JSON.stringify(suggestions));
+      input.value = "";
+      showToast("تمت إضافة الاقتراح ✓");
+    });
+
+    // مقياس التوافق اليومي
+    const questions = [
+      "النهاردة أكلتك المفضلة إيه؟",
+      "لو هنسافر مكان بكرة تحب نروح فين؟",
+      "أكتر أغنية بتفكرك بيا إيه؟",
+      "إيه أكتر حاجة بتفرحك لما تتضايق؟"
+    ];
+    let qIndex = 0;
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      qIndex = (qIndex + 1) % questions.length;
+      document.getElementById("questionText").textContent = questions[qIndex];
+      document.getElementById("compatResult").style.display = "none";
+    });
+
+    document.getElementById("saveAnswersBtn").addEventListener("click", () => {
+      localStorage.setItem("ans_me_" + qIndex, document.getElementById("myAnswer").value);
+      localStorage.setItem("ans_you_" + qIndex, document.getElementById("partnerAnswer").value);
+      showToast("تم حفظ الإجابات ✓");
+    });
+
+    document.getElementById("revealCompatBtn").addEventListener("click", () => {
+      const a1 = document.getElementById("myAnswer").value.trim();
+      const a2 = document.getElementById("partnerAnswer").value.trim();
+      const res = document.getElementById("compatResult");
+      res.style.display = "block";
+      if (!a1 || !a2) {
+        res.textContent = "اكتبوا الإجابتين الأول عشان نكشف التوافق 👀";
+      } else if (a1.toLowerCase() === a2.toLowerCase()) {
+        res.textContent = "توافق 100%! نفس الإجابة بالظبط ❤️";
+      } else {
+        res.textContent = `إجابتي: "${a1}" — إجابتك: "${a2}" ♥`;
       }
+    });
 
-      setNotifStatus("جاري طلب الإذن...");
-
-      try {
-        if (window.osReady && window.OneSignal && window.OneSignal.Notifications) {
-          await window.OneSignal.Notifications.requestPermission();
-        } else {
-          await Notification.requestPermission();
-        }
-      } catch (err) {
-        console.warn("OneSignal permission fallback:", err);
-        try {
-          await Notification.requestPermission();
-        } catch (e) {
-          console.error("Permission request failed:", e);
-        }
-      }
-
-      refreshBrowserPermissionStatus();
+    // التنقل بين التبويبات السفلية
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
     });
   </script>
 </body>
