@@ -52,11 +52,7 @@
       gap: 10px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      color: var(--primary);
-    }
+    .brand h1 { margin: 0; font-size: 18px; color: var(--primary); }
 
     .presence {
       font-size: 12px;
@@ -76,12 +72,7 @@
     }
     .dot.live { background: var(--online); box-shadow: 0 0 8px var(--online); }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill-btn {
       border: 1px solid var(--border);
@@ -111,181 +102,72 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
 
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      text-align: center;
-    }
-
-    .sub {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; text-align: center; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); text-align: center; }
 
     .btn-red {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; border: 0; border-radius: 12px; background: var(--primary);
+      color: #fff; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .btn-red:hover { background: var(--primary-hover); }
 
     .btn-blue {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      background: var(--blue);
-      color: #fff;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; border: 0; border-radius: 12px; background: var(--blue);
+      color: #fff; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .btn-blue:hover { background: var(--blue-hover); }
 
     .emergency-box {
-      margin: 12px 0;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--soft);
-      text-align: center;
-      font-weight: 700;
-      font-size: 15px;
+      margin: 12px 0; padding: 14px; border-radius: 12px;
+      background: var(--soft); text-align: center; font-weight: 700; font-size: 15px;
     }
 
-    .add-row {
-      display: flex;
-      gap: 8px;
-    }
+    .add-row { display: flex; gap: 8px; }
 
-    input[type="text"], textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
+    input[type="text"] {
+      width: 100%; border: 1px solid var(--border); background: var(--soft);
+      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none;
     }
 
     .plus-btn {
-      width: 42px;
-      flex-shrink: 0;
-      border: 0;
-      border-radius: 10px;
-      background: #1f2937;
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
+      width: 42px; flex-shrink: 0; border: 0; border-radius: 10px;
+      background: #1f2937; color: #fff; font-size: 20px; cursor: pointer;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .question-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: block; }
+    .question-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 
     .compat-result {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--soft);
-      font-size: 14px;
-      text-align: center;
-      display: none;
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--soft); font-size: 14px; text-align: center; display: none;
     }
 
     .toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 99;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; z-index: 99; display: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
-    .prayer-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .prayer-item {
-      background: var(--soft);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      font-size: 14px;
-    }
+    .prayer-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+    .prayer-item { background: var(--soft); border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px;
-      z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 30;
     }
 
     .nav-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px 8px;
+      border: 0; background: transparent; color: var(--muted); font-size: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px;
     }
-
-    .nav-btn.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
+    .nav-btn.active { color: var(--primary); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -297,12 +179,12 @@
       <h1>مساحتنا الخاصة ♥</h1>
       <div class="presence">
         <span class="dot live" id="myDot"></span>
-        <span id="presenceText">متصل لايف • أنا</span>
+        <span id="presenceText">متصل لايف • فارس</span>
       </div>
     </div>
 
     <div class="controls">
-      <button class="pill-btn" id="switchUserBtn" type="button">أنا / إنت</button>
+      <button class="pill-btn" id="switchUserBtn" type="button">فارس / مريم</button>
       <button class="pill-btn" id="notifBtn" type="button">🔔</button>
       <button class="pill-btn" id="musicBtn" type="button">🎵</button>
       <button class="pill-btn" id="themeBtn" type="button">🌙</button>
@@ -310,8 +192,6 @@
   </header>
 
   <main class="container">
-
-    <!-- الرئيسية -->
     <section class="tab-section active" id="tab-home">
       <div class="card">
         <h2>صندوق الطوارئ ⚠️</h2>
@@ -324,7 +204,7 @@
         </div>
       </div>
 
-      <div class="card" style="margin-top:16px;">
+      <div class="card">
         <div class="question-header">
           <button class="pill-btn" id="nextQuestionBtn" type="button">سؤال تاني</button>
           <div style="text-align:left;">
@@ -348,22 +228,20 @@
           <button class="btn-red" id="saveAnswersBtn" type="button">حفظ الإجابات</button>
           <button class="btn-blue" id="revealCompatBtn" type="button">كشف التوافق 👀</button>
         </div>
-
         <div class="compat-result" id="compatResult"></div>
       </div>
 
-      <div class="card" style="margin-top:16px;">
+      <div class="card">
         <h2>رسالة اليوم 💌</h2>
         <p class="sub" id="dailyMsg">وجودك في يومي بيخلّي كل حاجة أحلى وأهدى ❤️</p>
         <button class="pill-btn" id="sendOpenAlertBtn" type="button" style="width:100%;">إرسال إشعار: "أنا فتحت الموقع دلوقتي"</button>
       </div>
     </section>
 
-    <!-- الصلاة -->
     <section class="tab-section" id="tab-prayer">
       <div class="card">
         <h2>مواقيت الصلاة 🕌</h2>
-        <p class="sub">متابعة أذكار اليوم ومواقيت الصلاة (القاهرة / الجيزة)</p>
+        <p class="sub">القاهرة / الجيزة</p>
         <div class="prayer-list">
           <div class="prayer-item"><strong>الفجر</strong><br>05:17</div>
           <div class="prayer-item"><strong>الظهر</strong><br>12:00</div>
@@ -374,25 +252,14 @@
       </div>
     </section>
 
-    <!-- مشمش -->
     <section class="tab-section" id="tab-meshmesh">
-      <div class="card">
-        <h2>ركن مشمش 🐱</h2>
-        <p class="sub">ذكرياتنا اللطيفة واللحظات اللي بتضحكنا</p>
-        <div class="emergency-box">أضف صورة أو ذكرى جديدة هنا لاحقاً</div>
-      </div>
+      <div class="card"><h2>ركن مشمش 🐱</h2><p class="sub">ذكرياتنا اللطيفة</p><div class="emergency-box">قريباً: صور وذكريات مشمش</div></div>
     </section>
 
-    <!-- أفلام وألعاب -->
     <section class="tab-section" id="tab-movies">
-      <div class="card">
-        <h2>أفلام وألعاب 🎬</h2>
-        <p class="sub">قايمة السهرة اللي هنتفرج عليها أو نلعبها سوا</p>
-        <div class="emergency-box">قريباً: اقتراح عشوائي لفيلم السهرة</div>
-      </div>
+      <div class="card"><h2>أفلام وألعاب 🎬</h2><p class="sub">قايمة السهرة</p><div class="emergency-box">قريباً: اقتراح فيلم أو لعبة</div></div>
     </section>
 
-    <!-- أغاني -->
     <section class="tab-section" id="tab-songs">
       <div class="card">
         <h2>أغانينا 🎵</h2>
@@ -400,7 +267,6 @@
         <button class="btn-blue" id="playSongTabBtn" type="button">تشغيل / إيقاف الأغنية</button>
       </div>
     </section>
-
   </main>
 
   <nav class="bottom-nav">
@@ -415,38 +281,19 @@
 
   <script>
     const toast = document.getElementById("toast");
-    function showToast(msg) {
+    window.showToast = function(msg) {
       toast.textContent = msg;
       toast.style.display = "block";
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.style.display = "none", 3000);
-    }
+    };
 
-    // تبديل أنا / إنت
-    let currentUser = localStorage.getItem("our_home_user") || "أنا";
-    const presenceText = document.getElementById("presenceText");
-    function updatePresenceLabel() {
-      presenceText.textContent = "متصل لايف • " + currentUser;
-    }
-    updatePresenceLabel();
+    document.getElementById("themeBtn").addEventListener("click", () => document.body.classList.toggle("dark"));
 
-    document.getElementById("switchUserBtn").addEventListener("click", () => {
-      currentUser = currentUser === "أنا" ? "إنت" : "أنا";
-      localStorage.setItem("our_home_user", currentUser);
-      updatePresenceLabel();
-      showToast("تم التبديل إلى: " + currentUser);
-    });
-
-    // الوضع الليلي
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-    });
-
-    // الموسيقى
     const audio = document.getElementById("bgAudio");
     function toggleMusic() {
       if (audio.paused) {
-        audio.play().then(() => showToast("تم تشغيل الأغنية 🎵")).catch(() => showToast("تأكد من وجود ملف bg.mp3"));
+        audio.play().then(() => showToast("تم تشغيل الأغنية 🎵")).catch(() => showToast("تأكد من وجود bg.mp3"));
       } else {
         audio.pause();
         showToast("تم إيقاف الأغنية");
@@ -455,37 +302,22 @@
     document.getElementById("musicBtn").addEventListener("click", toggleMusic);
     document.getElementById("playSongTabBtn").addEventListener("click", toggleMusic);
 
-    // الإشعارات
-    async function requestNotif() {
-      if (!("Notification" in window)) {
-        showToast("المتصفح لا يدعم الإشعارات");
-        return;
-      }
+    document.getElementById("notifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("المتصفح لا يدعم الإشعارات");
       const perm = await Notification.requestPermission();
       showToast(perm === "granted" ? "تم تفعيل الإشعارات 🔔" : "لم يتم السماح بالإشعارات");
-    }
-    document.getElementById("notifBtn").addEventListener("click", requestNotif);
-
-    document.getElementById("sendOpenAlertBtn").addEventListener("click", () => {
-      const msg = `${currentUser} فتح مساحتنا الخاصة دلوقتي ♥`;
-      showToast("تم إرسال التنبيه: " + msg);
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("مساحتنا الخاصة ♥", { body: msg });
-      }
     });
 
-    // صندوق الطوارئ
     const defaultSuggestions = [
       "اطلبوا أكل بتحبوه واتفرجوا على فيلم سوا 🍕",
       "افتحوا مكالمة فيديو وحكيلي 3 حاجات حصلت النهاردة",
-      "نلعب لعبة سريعة أو نسأل بعض أسئلة صراحة",
-      "اسمعوا أغنية بتفكركم بأول مرة اتكلمتوا فيها 🎵"
+      "نلعب لعبة سريعة أو نسأل بعض أسئلة صراحة"
     ];
     let suggestions = JSON.parse(localStorage.getItem("emergency_list") || "null") || defaultSuggestions;
 
     document.getElementById("emergencyBtn").addEventListener("click", () => {
-      const pick = suggestions[Math.floor(Math.random() * suggestions.length)];
-      document.getElementById("emergencyResult").textContent = pick;
+      document.getElementById("emergencyResult").textContent =
+        suggestions[Math.floor(Math.random() * suggestions.length)];
     });
 
     document.getElementById("addEmergencyBtn").addEventListener("click", () => {
@@ -498,12 +330,10 @@
       showToast("تمت إضافة الاقتراح ✓");
     });
 
-    // مقياس التوافق اليومي
     const questions = [
       "النهاردة أكلتك المفضلة إيه؟",
       "لو هنسافر مكان بكرة تحب نروح فين؟",
-      "أكتر أغنية بتفكرك بيا إيه؟",
-      "إيه أكتر حاجة بتفرحك لما تتضايق؟"
+      "أكتر أغنية بتفكرك بيا إيه؟"
     ];
     let qIndex = 0;
     document.getElementById("nextQuestionBtn").addEventListener("click", () => {
@@ -523,16 +353,11 @@
       const a2 = document.getElementById("partnerAnswer").value.trim();
       const res = document.getElementById("compatResult");
       res.style.display = "block";
-      if (!a1 || !a2) {
-        res.textContent = "اكتبوا الإجابتين الأول عشان نكشف التوافق 👀";
-      } else if (a1.toLowerCase() === a2.toLowerCase()) {
-        res.textContent = "توافق 100%! نفس الإجابة بالظبط ❤️";
-      } else {
-        res.textContent = `إجابتي: "${a1}" — إجابتك: "${a2}" ♥`;
-      }
+      if (!a1 || !a2) res.textContent = "اكتبوا الإجابتين الأول 👀";
+      else if (a1.toLowerCase() === a2.toLowerCase()) res.textContent = "توافق 100%! نفس الإجابة بالظبط ❤️";
+      else res.textContent = `إجابتي: "${a1}" — إجابتك: "${a2}" ♥`;
     });
 
-    // التنقل بين التبويبات السفلية
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -540,6 +365,118 @@
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase, ref, set, onValue, push, onDisconnect, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAL6b-uO2g1utYbqSIgkZZnmFHEyswZC6c",
+      authDomain: "our-home-d9648.firebaseapp.com",
+      databaseURL: "https://our-home-d9648-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "our-home-d9648",
+      storageBucket: "our-home-d9648.firebasestorage.app",
+      messagingSenderId: "1002525592900",
+      appId: "1:1002525592900:web:e45c33d68c19cb7a239b11",
+      measurementId: "G-VMW2301QSY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const presenceEl = document.getElementById("presenceText");
+    const dotEl = document.getElementById("myDot");
+    const switchBtn = document.getElementById("switchUserBtn");
+    const alertBtn = document.getElementById("sendOpenAlertBtn");
+
+    let myKey = localStorage.getItem("our_home_role") === "maryam" ? "maryam" : "fares";
+    let otherKey = myKey === "fares" ? "maryam" : "fares";
+    let prevOtherOnline = null;
+    let lastAlertId = localStorage.getItem("last_alert_id") || "";
+
+    const labelOf = k => k === "maryam" ? "مريم" : "فارس";
+
+    function syncRoleUI() {
+      switchBtn.textContent = myKey === "fares" ? "أنا: فارس" : "أنا: مريم";
+    }
+
+    function registerPresence() {
+      syncRoleUI();
+      const myRef = ref(db, `presence/${myKey}`);
+      set(myRef, { online: true, at: serverTimestamp() }).catch(() => {});
+      onDisconnect(myRef).set({ online: false, at: serverTimestamp() }).catch(() => {});
+    }
+
+    function sendAlert(customText) {
+      const text = customText || `${labelOf(myKey)} فتح مساحتنا الخاصة دلوقتي ♥`;
+      push(ref(db, "open_alerts"), { from: myKey, text, createdAt: Date.now() }).catch(() => {});
+    }
+
+    registerPresence();
+    sendAlert();
+
+    switchBtn.addEventListener("click", () => {
+      const oldRef = ref(db, `presence/${myKey}`);
+      set(oldRef, { online: false, at: serverTimestamp() }).catch(() => {});
+      myKey = myKey === "fares" ? "maryam" : "fares";
+      otherKey = myKey === "fares" ? "maryam" : "fares";
+      localStorage.setItem("our_home_role", myKey);
+      registerPresence();
+      sendAlert(`${labelOf(myKey)} بقى متصل دلوقتي ♥`);
+    });
+
+    alertBtn.addEventListener("click", () => {
+      sendAlert(`${labelOf(myKey)} بعتلك تنبيه: أنا فاتح دلوقتي ♥`);
+      showToast("تم إرسال التنبيه ✓");
+    });
+
+    onValue(ref(db, "presence"), (snap) => {
+      const data = snap.val() || {};
+      const faresOnline = Boolean(data.fares && data.fares.online);
+      const maryamOnline = Boolean(data.maryam && data.maryam.online);
+      const otherOnline = myKey === "fares" ? maryamOnline : faresOnline;
+
+      dotEl.classList.toggle("live", faresOnline || maryamOnline);
+
+      if (faresOnline && maryamOnline) {
+        presenceEl.textContent = "متصل لايف • فارس ومريم فاتحين سوا ♥";
+      } else if (faresOnline) {
+        presenceEl.textContent = "متصل لايف • فارس فاتح";
+      } else if (maryamOnline) {
+        presenceEl.textContent = "متصل لايف • مريم فاتحة";
+      } else {
+        presenceEl.textContent = "غير متصل حالياً";
+      }
+
+      if (prevOtherOnline === false && otherOnline === true) {
+        const msg = `${labelOf(otherKey)} فتح الموقع دلوقتي ♥`;
+        showToast(msg);
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("مساحتنا الخاصة ♥", { body: msg });
+        }
+      }
+      prevOtherOnline = otherOnline;
+    });
+
+    onValue(ref(db, "open_alerts"), (snap) => {
+      const alerts = snap.val();
+      if (!alerts) return;
+      const list = Object.entries(alerts).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+      const [id, item] = list[list.length - 1];
+      if (!item || item.from === myKey || id === lastAlertId) return;
+
+      lastAlertId = id;
+      localStorage.setItem("last_alert_id", id);
+      document.getElementById("dailyMsg").textContent = item.text;
+      showToast(item.text);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("مساحتنا الخاصة ♥", { body: item.text });
+      }
     });
   </script>
 </body>
