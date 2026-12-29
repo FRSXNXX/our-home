@@ -15,21 +15,35 @@
       if (el) el.textContent = text;
     }
 
+    function refreshBrowserPermissionStatus() {
+      if (!("Notification" in window)) {
+        setNotifStatus("حالة الإشعارات: غير مدعومة في هذا المتصفح");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        setNotifStatus("حالة الإشعارات: مفعّلة");
+      } else if (Notification.permission === "denied") {
+        setNotifStatus("حالة الإشعارات: محظورة من المتصفح");
+      } else {
+        setNotifStatus("حالة الإشعارات: غير مفعّلة");
+      }
+    }
+
     OneSignalDeferred.push(async function (OneSignal) {
       try {
         await OneSignal.init({
           appId: "a22cdb67-ace6-46c2-9c78-a6ae5183841f",
           allowLocalhostAsSecureOrigin: false,
-          serviceWorkerPath: "/our-home/OneSignalSDKWorker.js",
-          serviceWorkerParam: { scope: "/our-home/" }
+          serviceWorkerPath: "OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: "/our-home/" },
+          notifyButton: { enable: false }
         });
-
         window.osReady = true;
-        const perm = await OneSignal.Notifications.permission;
-        setNotifStatus("حالة الإشعارات: " + (perm ? "مفعّلة" : "غير مفعّلة"));
+        refreshBrowserPermissionStatus();
       } catch (err) {
-        console.error("OneSignal init error:", err);
-        setNotifStatus("تعذر تهيئة الإشعارات");
+        console.warn("OneSignal init fallback on subpath:", err);
+        window.osReady = false;
+        refreshBrowserPermissionStatus();
       }
     });
   </script>
@@ -88,7 +102,7 @@
 
     <div class="actions">
       <button id="enableNotifBtn" type="button">تفعيل الإشعارات</button>
-      <button id="toggleAudioBtn" type="button">إيقاف الأغنية</button>
+      <button id="toggleAudioBtn" type="button">تشغيل الأغنية</button>
     </div>
 
     <div class="meta">الأغنية الأساسية: bg.mp3</div>
@@ -102,10 +116,16 @@
     const toggleAudioBtn = document.getElementById("toggleAudioBtn");
     const enableNotifBtn = document.getElementById("enableNotifBtn");
 
+    refreshBrowserPermissionStatus();
+
     toggleAudioBtn.addEventListener("click", async () => {
       if (audio.paused) {
-        await audio.play().catch(() => {});
-        toggleAudioBtn.textContent = "إيقاف الأغنية";
+        try {
+          await audio.play();
+          toggleAudioBtn.textContent = "إيقاف الأغنية";
+        } catch (err) {
+          console.warn("Audio play blocked:", err);
+        }
       } else {
         audio.pause();
         toggleAudioBtn.textContent = "تشغيل الأغنية";
@@ -113,18 +133,29 @@
     });
 
     enableNotifBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        setNotifStatus("حالة الإشعارات: غير مدعومة في هذا المتصفح");
+        return;
+      }
+
       setNotifStatus("جاري طلب الإذن...");
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function (OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          const perm = await OneSignal.Notifications.permission;
-          setNotifStatus("حالة الإشعارات: " + (perm ? "مفعّلة" : "مرفوضة أو غير مفعّلة"));
-        } catch (err) {
-          console.error("Permission request error:", err);
-          setNotifStatus("حصل خطأ أثناء طلب الإذن");
+
+      try {
+        if (window.osReady && window.OneSignal && window.OneSignal.Notifications) {
+          await window.OneSignal.Notifications.requestPermission();
+        } else {
+          await Notification.requestPermission();
         }
-      });
+      } catch (err) {
+        console.warn("OneSignal permission fallback:", err);
+        try {
+          await Notification.requestPermission();
+        } catch (e) {
+          console.error("Permission request failed:", e);
+        }
+      }
+
+      refreshBrowserPermissionStatus();
     });
   </script>
 </body>
