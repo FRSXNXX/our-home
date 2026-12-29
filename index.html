@@ -379,7 +379,7 @@
   projectId: "our-home-d9648",
   appId: "1:1002525592900:web:e45c33d68c19cb7a239b11"
     };
-  const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae5183841f";
+  const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae51838411";
     const ROOM_PATH = "our_home/ana_w_enty";
     const PRAYER_CITY = { city: "Shebin El Kom", country: "Egypt", label: "المنوفية" };
 
@@ -862,13 +862,24 @@
       renderPet(); renderDrawings(); renderMovies(); renderChallengeLogs();
       renderCoupons(); renderJokes(); renderSongs(); renderPlaces();
     }
-
-    if (ONESIGNAL_APP_ID) {
+if (ONESIGNAL_APP_ID) {
       const s = document.createElement("script");
       s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
       s.defer = true;
-      s.onload = () => { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async os => { await os.init({ appId: ONESIGNAL_APP_ID }); }); };
+      s.onload = () => {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async os => {
+          await os.init({ appId: ONESIGNAL_APP_ID });
+          const params = new URLSearchParams(window.location.search);
+          const role = params.get("as") || localStorage.getItem("home_role");
+          if (role === "fares" || role === "mariam") {
+            localStorage.setItem("home_role", role);
+            await os.login(role);
+          }
+        });
+      };
       document.head.appendChild(s);
+    }
     }
   </script>
 </body>
