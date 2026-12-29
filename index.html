@@ -3,21 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Home</title>
+  <title>بيتنا</title>
 
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.osReady = false;
+
+    function setNotifStatus(text) {
+      const el = document.getElementById("notifStatus");
+      if (el) el.textContent = text;
+    }
+
     OneSignalDeferred.push(async function (OneSignal) {
-      await OneSignal.init({
-        appId: "a22cdb67-ace6-46c2-9c78-a6ae5183841f",
-        allowLocalhostAsSecureOrigin: false,
-      });
-      window.osReady = true;
-      const statusEl = document.getElementById("notifStatus");
-      if (statusEl) {
-        statusEl.textContent = "حالة الإشعارات: " + OneSignal.Notifications.permission;
+      try {
+        await OneSignal.init({
+          appId: "a22cdb67-ace6-46c2-9c78-a6ae5183841f",
+          allowLocalhostAsSecureOrigin: false,
+          serviceWorkerPath: "/our-home/OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: "/our-home/" }
+        });
+
+        window.osReady = true;
+        const perm = await OneSignal.Notifications.permission;
+        setNotifStatus("حالة الإشعارات: " + (perm ? "مفعّلة" : "غير مفعّلة"));
+      } catch (err) {
+        console.error("OneSignal init error:", err);
+        setNotifStatus("تعذر تهيئة الإشعارات");
       }
     });
   </script>
@@ -25,124 +37,94 @@
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #0f172a; color: #f8fafc; padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: #f8fafc;
     }
     .card {
-      width: 100%; max-width: 420px; background: #1e293b;
-      border: 1px solid #334155; border-radius: 16px; padding: 24px; text-align: center;
+      width: min(92vw, 420px);
+      padding: 28px;
+      border-radius: 18px;
+      background: #1e293b;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     .dot {
-      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
-      background: #64748b; margin-left: 6px;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-left: 6px;
     }
-    .dot.online { background: #22c55e; }
-    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
     button {
-      padding: 10px 16px; border: none; border-radius: 10px;
-      background: #3b82f6; color: #fff; font-size: 15px; cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      color: #fff;
     }
-    button.secondary { background: #334155; }
-    .note { color: #94a3b8; font-size: 12px; margin-top: 10px; word-break: break-word; }
+    #enableNotifBtn { background: #0284c7; }
+    #toggleAudioBtn { background: #334155; }
+    .meta { margin-top: 14px; font-size: 14px; color: #cbd5e1; }
+    #notifStatus { margin-top: 8px; font-size: 14px; color: #93c5fd; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>بيتنا 🏠</h2>
-    <p><span id="statusDot" class="dot"></span><span id="statusText">جاري الاتصال...</span></p>
-    <div id="lastSeen" class="note">آخر ظهور: —</div>
-
-    <audio id="bgMusic" src="./bg.mp3" preload="metadata" playsinline loop></audio>
+    <h1>بيتنا 🏠</h1>
+    <div><span class="dot"></span><span id="presenceText">متصل الآن</span></div>
 
     <div class="actions">
-      <button id="toggleMusic" class="secondary" type="button">تشغيل الأغنية</button>
-      <button id="enableNotif" type="button">تفعيل الإشعارات</button>
+      <button id="enableNotifBtn" type="button">تفعيل الإشعارات</button>
+      <button id="toggleAudioBtn" type="button">إيقاف الأغنية</button>
     </div>
 
-    <div id="audioNote" class="note">الأغنية الأساسية: bg.mp3</div>
-    <div id="notifStatus" class="note">حالة الإشعارات: جاري التحميل...</div>
+    <div class="meta">الأغنية الأساسية: bg.mp3</div>
+    <div id="notifStatus">جاري التحميل...</div>
   </div>
 
-  <script>
-    const audio = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("toggleMusic");
-    const audioNote = document.getElementById("audioNote");
-    const notifBtn = document.getElementById("enableNotif");
-    const notifStatus = document.getElementById("notifStatus");
+  <audio id="bgAudio" src="bg.mp3" loop preload="auto"></audio>
 
-    musicBtn.addEventListener("click", async () => {
-      try {
-        if (audio.paused) {
-          await audio.play();
-          musicBtn.textContent = "إيقاف الأغنية";
-        } else {
-          audio.pause();
-          musicBtn.textContent = "تشغيل الأغنية";
-        }
-      } catch {
-        audioNote.textContent = "تعذر تشغيل bg.mp3";
+  <script>
+    const audio = document.getElementById("bgAudio");
+    const toggleAudioBtn = document.getElementById("toggleAudioBtn");
+    const enableNotifBtn = document.getElementById("enableNotifBtn");
+
+    toggleAudioBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        await audio.play().catch(() => {});
+        toggleAudioBtn.textContent = "إيقاف الأغنية";
+      } else {
+        audio.pause();
+        toggleAudioBtn.textContent = "تشغيل الأغنية";
       }
     });
 
-    notifBtn.addEventListener("click", () => {
-      notifStatus.textContent = "جاري طلب الإذن...";
+    enableNotifBtn.addEventListener("click", async () => {
+      setNotifStatus("جاري طلب الإذن...");
       window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function (OneSignal) {
+      window.OneSignalDeferred.push(async function (OneSignal) {
         try {
           await OneSignal.Notifications.requestPermission();
-          notifStatus.textContent = "حالة الإشعارات: " + OneSignal.Notifications.permission;
+          const perm = await OneSignal.Notifications.permission;
+          setNotifStatus("حالة الإشعارات: " + (perm ? "مفعّلة" : "مرفوضة أو غير مفعّلة"));
         } catch (err) {
-          notifStatus.textContent = "فشل: " + (err && err.message ? err.message : String(err));
+          console.error("Permission request error:", err);
+          setNotifStatus("حصل خطأ أثناء طلب الإذن");
         }
       });
-    });
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAL6b-uO2g1utYbqSIgkZZnmFHEyswZC6c",
-      authDomain: "our-home-d9648.firebaseapp.com",
-      databaseURL: "https://our-home-d9648-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "our-home-d9648",
-      storageBucket: "our-home-d9648.firebasestorage.app",
-      messagingSenderId: "1002525592900",
-      appId: "1:1002525592900:web:e45c33d68c19cb7a239b11",
-      measurementId: "G-VMW2301QSY"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const statusRef = ref(db, "presence/status");
-    const connectedRef = ref(db, ".info/connected");
-
-    onValue(connectedRef, (snap) => {
-      if (snap.val() === true) {
-        onDisconnect(statusRef).set({ online: false, lastSeen: serverTimestamp() });
-        set(statusRef, { online: true, lastSeen: serverTimestamp() });
-      }
-    });
-
-    const dot = document.getElementById("statusDot");
-    const text = document.getElementById("statusText");
-    const lastSeenEl = document.getElementById("lastSeen");
-
-    onValue(statusRef, (snap) => {
-      const data = snap.val();
-      if (!data) return;
-      if (data.online) {
-        dot.classList.add("online");
-        text.textContent = "متصل الآن";
-        lastSeenEl.textContent = "الحالة نشطة";
-      } else {
-        dot.classList.remove("online");
-        text.textContent = "غير متصل";
-        if (data.lastSeen) {
-          lastSeenEl.textContent = "آخر ظهور: " + new Date(data.lastSeen).toLocaleString("ar-EG");
-        }
-      }
     });
   </script>
 </body>
