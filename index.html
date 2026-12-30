@@ -379,7 +379,7 @@
       projectId: "our-home-d9648",
       appId: "1:1002525592900:web:e45c33d68c19cb7a239b11"
     };
-    const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae51838411";
+    const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae5183841f";
     const PUSH_WORKER_URL = "https://super-art-323a.faressharif524.workers.dev";
     const ROOM_PATH = "our_home/ana_w_enty";
     const PRAYER_CITY = { city: "Shebin El Kom", country: "Egypt", label: "المنوفية" };
@@ -444,6 +444,19 @@
         return JSON.parse(JSON.stringify(defaultState));
       }
     }
+
+    function applyQueryRole() {
+      const params = new URLSearchParams(window.location.search);
+      const qRole = params.get("as") || localStorage.getItem("home_role");
+      if (qRole === "mariam") {
+        localStorage.setItem("home_role", "mariam");
+        state.role = "إنتي";
+      } else if (qRole === "fares") {
+        localStorage.setItem("home_role", "fares");
+        state.role = "أنا";
+      }
+    }
+    applyQueryRole();
 
     function initFirebase() {
       if (!FIREBASE_CONFIG.databaseURL || !window.firebase) return;
