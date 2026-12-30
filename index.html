@@ -374,12 +374,13 @@
   <script>
     const FIREBASE_CONFIG = {
       apiKey: "",
-  authDomain: "",
-  databaseURL: "https://our-home-d9648-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "our-home-d9648",
-  appId: "1:1002525592900:web:e45c33d68c19cb7a239b11"
+      authDomain: "",
+      databaseURL: "https://our-home-d9648-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "our-home-d9648",
+      appId: "1:1002525592900:web:e45c33d68c19cb7a239b11"
     };
-  const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae51838411";
+    const ONESIGNAL_APP_ID = "a22cdb67-ace6-46c2-9c78-a6ae51838411";
+    const PUSH_WORKER_URL = "https://super-art-323a.faressharif524.workers.dev";
     const ROOM_PATH = "our_home/ana_w_enty";
     const PRAYER_CITY = { city: "Shebin El Kom", country: "Egypt", label: "المنوفية" };
 
@@ -555,6 +556,8 @@
       state.notices.unshift({ id: String(Date.now()), from: state.role, text: msg, at: new Date().toLocaleTimeString("ar-EG") });
       state.notices = state.notices.slice(0, 10);
       saveState(); renderNotices(); showToast(msg);
+      const targetRole = state.role === "أنا" ? "mariam" : "fares";
+      sendPushAuto(targetRole, "مفاجأة في مساحتنا ♥", msg, location.href);
     }
     function addEmergency() {
       const inp = document.getElementById("emergencyInput");
@@ -573,7 +576,10 @@
       state.notices.unshift({ id: String(Date.now()), from: state.role, text, at: new Date().toLocaleTimeString("ar-EG") });
       state.notices = state.notices.slice(0, 10);
       lastNoticeId = state.notices[0].id;
-      saveState(); renderNotices();
+      saveState();
+      const targetRole = state.role === "أنا" ? "mariam" : "fares";
+      sendPushAuto(targetRole, "مساحتنا الخاصة ♥", text, location.href);
+      renderNotices();
       if (manualToast) { showToast(`تم إرسال الإشعار: ${text}`); pushSystemNotification(text); }
     }
     function renderNotices() {
@@ -862,24 +868,38 @@
       renderPet(); renderDrawings(); renderMovies(); renderChallengeLogs();
       renderCoupons(); renderJokes(); renderSongs(); renderPlaces();
     }
-if (ONESIGNAL_APP_ID) {
-  const s = document.createElement("script");
-  s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
-  s.defer = true;
-  s.onload = () => {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async os => {
-      await os.init({ appId: ONESIGNAL_APP_ID });
-      const params = new URLSearchParams(window.location.search);
-      const role = params.get("as") || localStorage.getItem("home_role");
-     if (role === "fares" || role === "mariam") {
-        localStorage.setItem("home_role", role);
-        await os.login(role);
+
+    if (ONESIGNAL_APP_ID) {
+      const s = document.createElement("script");
+      s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+      s.defer = true;
+      s.onload = () => {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async os => {
+          await os.init({ appId: ONESIGNAL_APP_ID });
+          const params = new URLSearchParams(window.location.search);
+          const role = params.get("as") || localStorage.getItem("home_role");
+          if (role === "fares" || role === "mariam") {
+            localStorage.setItem("home_role", role);
+            await os.login(role);
+          }
+        });
+      };
+      document.head.appendChild(s);
+    }
+
+    async function sendPushAuto(toRole, title, message, url = "https://frsxnxx.github.io/our-home/") {
+      try {
+        const res = await fetch(PUSH_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ toRole, title, message, url }),
+        });
+        return await res.json();
+      } catch (e) {
+        console.warn("Push worker error:", e);
       }
-    });
-  };
-  document.head.appendChild(s);
-}
+    }
   </script>
 </body>
 </html>
