@@ -584,7 +584,7 @@
         .map((e, i) => `<div class="list-item"><span>${e}</span><button class="pill" onclick="state.emergencies.splice(${i},1);saveState();renderEmergencies();">حذف</button></div>`).join("");
     }
     function sendOpenedNotice(manualToast = true) {
-      const text = `${state.role} فتحت الموقع دلوقتي ♥`;
+      const text = state.role === "أنا" ? "فتحت بيتنا وافتكرتك.. وحشتيني أوي ♥" : "أنا هنا في بيتنا.. وحشتني أوي ♥";
       state.notices = state.notices || [];
       state.notices.unshift({ id: String(Date.now()), from: state.role, text, at: new Date().toLocaleTimeString("ar-EG") });
       state.notices = state.notices.slice(0, 10);
