@@ -889,7 +889,8 @@
       s.onload = () => {
         window.OneSignalDeferred = window.OneSignalDeferred || [];
         OneSignalDeferred.push(async os => {
-          await os.init({ appId: ONESIGNAL_APP_ID });
+         await os.init({ appId: ONESIGNAL_APP_ID, serviceWorkerPath: "our-home/OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/our-home/" } });
+await os.User.PushSubscription.optIn();
           const params = new URLSearchParams(window.location.search);
           const role = params.get("as") || localStorage.getItem("home_role");
           if (role === "fares" || role === "mariam") {
